@@ -1,0 +1,121 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+<header>
+{% include 'navbar.html' %}
+</header>
+
+
+<section class="section text-center about-hero">
+  <div class="section-label">About Clovolt</div>
+  <h1 class="section-title">
+    WE DESIGN <br> MODERN IDENTITIES
+  </h1>
+  <p>
+    Clovolt is a contemporary fashion brand inspired by minimal aesthetics,
+    refined details and a modern way of living. We create pieces that balance
+    elegance with everyday wearability.
+  </p>
+</section>
+
+<hr class="breaker">
+
+
+<section class="section our-story-sectoin">
+  <div class="editorial about-editorial">
+    <div>
+      <div class="section-label">Our Story</div>
+      <h2 class="about-story-title">BUILT ON SIMPLICITY</h2>
+      <p class="our-story-text text-520">
+        Clovolt was founded with a clear vision: to strip fashion down to what
+        truly matters. Clean silhouettes, premium fabrics and thoughtful design.
+      </p>
+      <p class="our-story-text text-520">
+        Our collections are not driven by fast trends, but by a desire to create
+        garments that feel relevant season after season.
+      </p>
+    </div>
+    <img src="{% static 'images/young-woman-model-posing-street.jpg' %}" alt="Clovolt Studio">
+  </div>
+</section>
+
+
+<section class="about-full-image">
+  <img src="{% static 'images/pexels-n-voitkevich-4945032.jpg' %}">
+</section>
+
+
+<section class="section text-center">
+  <div class="section-label">Our Philosophy</div>
+  <h2 class="section-title about-philosophy-title">STYLE WITH PURPOSE</h2>
+  <p class="about-philosophy-text text-820">
+    We believe fashion should empower individuality. Every Clovolt piece is
+    designed to feel personal, confident and timeless — allowing you to express
+    yourself without excess.
+  </p>
+</section>
+
+<hr class="breaker">
+
+
+<section class="section">
+  <div class="products about-values">
+    <div class="product">
+      <h3>MINIMAL DESIGN</h3>
+      <p class="price about-value-text">
+        Clean forms, neutral tones and refined details.
+      </p>
+    </div>
+    <div class="product">
+      <h3>PREMIUM QUALITY</h3>
+      <p class="price about-value-text">
+        Carefully selected fabrics and responsible production.
+      </p>
+    </div>
+    <div class="product">
+      <h3>MODERN SPIRIT</h3>
+      <p class="price about-value-text">
+        Designed for confident, forward-thinking individuals.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section text-center about-quote">
+  <p>“True elegance is found in restraint.”</p>
+</section>
+
+<hr class="breaker">
+
+
+<section class="py-5">
+  <div class="container-fluid">
+    <div class="row g-0">
+      <div class="col-md-4"><img src="{% static 'images/tulips-6319208_1280.jpg' %}"></div>
+      <div class="col-md-4"><img src="{% static 'images/low-angle-woman-posing-with-old-phone.jpg' %}"></div>
+      <div class="col-md-4"><img src="{% static 'images/pexels-cottonbro-10679211.jpg' %}"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section text-center about-cta">
+  <h2>Explore the Collection</h2>
+  <p class="text-600">
+    Discover timeless pieces designed for modern living.
+  </p>
+  <a href="{% url 'shop' %}" class="btn">SHOP NOW</a>
+</section>
+
+
+
+<!--Footer-->
+{% include 'footer.html' %}
+
+</body>
+{% endblock %}
+
+

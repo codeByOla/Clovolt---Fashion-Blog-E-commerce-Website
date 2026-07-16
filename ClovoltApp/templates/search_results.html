@@ -1,0 +1,97 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+
+<header>
+{% include 'navbar.html' %}
+</header>
+<div class="container my-5 search-page">
+
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 paragraph-title">
+    <h3>
+      Search results for: <span class="text-secondary">"{{ query }}"</span>
+    </h3>
+
+  </div>
+
+  {% if results %}
+    <div class="row">
+      {% for product in results %}
+        <div class="col-md-4 col-lg-3 mb-4">
+          <div class="card shadow-sm h-100 border-0 product-card">
+
+            {% if product.image %}
+              <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name_product }}">
+            {% endif %}
+
+            <div class="card-body">
+              <h6 class="card-title mb-1">{{ product.name_product }}</h6>
+
+              {% if product.category %}
+                <small class="text-muted text-uppercase">{{ product.category }}</small>
+              {% endif %}
+
+              <p class="fw-bold mt-2 mb-3">${{ product.price_product }}</p>
+
+              <a href="{% url 'product' product.id %}" class="btn add-to-cart btn-sm w-100">
+                View Product
+              </a>
+            </div>
+
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if results.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ results.previous_page_number }}">Previous</a>
+          </li>
+        {% endif %}
+
+        <li class="page-item disabled">
+          <span class="page-link">
+            Page {{ results.number }} of {{ results.paginator.num_pages }}
+          </span>
+        </li>
+
+        {% if results.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?q={{ query }}&page={{ results.next_page_number }}">Next</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+
+  {% else %}
+    <div class="text-center mt-5">
+      <h5 class="text-muted">No products found</h5>
+      <p>Try another keyword.</p>
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+  .product-card:hover {
+    transform: translateY(-4px);
+    transition: .25s;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  }
+
+.search-page .btn {
+  margin-top: 0;
+  padding: 0 18px;
+  height: 36px;
+  line-height: 36px;
+}
+
+
+</style>
+
+{% endblock %}
+
+

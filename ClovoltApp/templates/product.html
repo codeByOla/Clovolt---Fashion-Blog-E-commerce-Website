@@ -1,0 +1,127 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+<header>
+ {% include 'navbar.html' %}
+</header>
+
+
+
+<section class="section product-wrapper">
+
+  <div class="product-layout">
+
+    <div class="product-gallery">
+      <img src="{{ product.image.url }}" alt="{{ product.name_product }}">
+    </div>
+
+    <div class="product-info">
+
+      <h1 class="product-title">{{ product.name_product }}</h1>
+      <div class="product-price">${{ product.price_product }}</div>
+
+      <div class="product-rating">
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(8 customer reviews)</span>
+      </div>
+
+      <div class="product-quantity">
+  <button type="button" class="qty-btn minus">-</button>
+  <input type="text" value="1" class="qty-input" readonly>
+  <button type="button" class="qty-btn plus">+</button>
+</div>
+
+
+      <form class="add-to-cart-form"
+      data-url="{% url 'add_to_cart' product.id %}">
+  {% csrf_token %}
+  <input type="hidden" name="quantity" class="qty-field" value="1">
+
+  <button type="submit" class="btn product-cart-btn">
+    ADD TO CART
+  </button>
+</form>
+
+
+      <div class="product-meta">
+  <p><strong>SKU:</strong> {{ product.sku }}</p>
+  <p><strong>Category:</strong> {{ product.get_category_display }}</p>
+</div>
+
+      <div class="product-description">
+  <h4>Description</h4>
+  <p>{{ product.description }}</p>
+
+</div>
+<div class="product-shipping-returns product-description" id="shipping-returns">
+  <h4>Shipping & Returns</h4>
+  <p>
+    We offer fast and reliable shipping on all orders. Orders are typically
+    processed within 1-2 business days, and delivery times may vary depending
+    on your location. If you're not completely satisfied with your purchase,
+    you may return unused items in their original condition within 14 days
+    of delivery for a refund or exchange. Shipping costs are non-refundable.
+    For any questions regarding shipping or returns, please contact our
+    support team.
+  </p>
+</div>
+
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<hr class="breaker">
+
+<!--Footer-->
+{% include 'footer.html' %}
+<script>
+const minus = document.querySelector(".minus");
+const plus = document.querySelector(".plus");
+const input = document.querySelector(".qty-input");
+const hidden = document.querySelector(".qty-field");
+
+minus.addEventListener("click", () => {
+  let value = parseInt(input.value);
+  if (value > 1) value--;
+  input.value = value;
+  hidden.value = value;
+});
+
+plus.addEventListener("click", () => {
+  let value = parseInt(input.value);
+  value++;
+  input.value = value;
+  hidden.value = value;
+});
+</script>
+
+<script>
+document.querySelector(".add-to-cart-form")
+  .addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const url = form.dataset.url;
+    const qty = form.querySelector(".qty-field").value;
+    const csrf = form.querySelector("[name=csrfmiddlewaretoken]").value;
+
+    await fetch(url, {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": csrf,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `quantity=${qty}`
+    });
+});
+</script>
+
+</body>
+{% endblock %}

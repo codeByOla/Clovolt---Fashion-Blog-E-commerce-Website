@@ -1,0 +1,73 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+
+<body>
+    <header>
+ {% include 'navbar.html' %}
+</header>
+
+
+<section class="profile-wrapper">
+  <div class="profile-sidebar">
+    <h5 class="hello-title">Hello</h5>
+    <p class="email-text">{{ username }}</p>
+    <a href="{% url 'logout' %}" class="logout-link">Exit</a>
+  </div>
+
+  <div class="profile-content">
+
+    <div class="profile-header">
+      <h4>My purchases</h4>
+
+      <div class="purchase-tabs">
+        <span class="tab active">Online</span>
+        <span class="tab">Store</span>
+      </div>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    {% if orders %}
+      {% for order in orders %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Order: #{{ order.id }}</h5>
+              {% for item in order.items.all %}
+                <div class="order-item mb-2">
+                  <img src="{{ item.product.image.url }}" alt="{{ item.product.name_product }}" class="img-fluid mb-2">
+                  <p class="mb-1">{{ item.product.name_product }}</p>
+                  <p class="mb-1">${{ item.price }} × {{ item.qty }}</p>
+                  <p class="mb-1">Price: ${{ item.total_price }}</p>
+                  <p class="mb-1">Discount: ${{ order.discount }}</p>
+                  <p class="mb-1">Total: ${{ order.total }}</p>
+                  <hr>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12 text-center">
+      <img src="{% static 'images/error.png' %}" class="img-fluid mb-3 d-block mx-auto" alt="" style="width: 100px; height: 100px;">
+      <h6>You don't have any online purchases yet.</h6>
+      <p>If you can't find your purchase, it may be because you ordered without registering.</p>
+      <a href="{% url 'shop' %}" class="btn btn ">Start Shopping →</a>
+      </div>
+
+    {% endif %}
+  </div>
+</div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+{% include 'footer.html' %}
+
+</body>
+{% endblock %}

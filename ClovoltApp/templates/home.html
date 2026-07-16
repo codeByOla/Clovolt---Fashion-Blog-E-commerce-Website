@@ -1,0 +1,107 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<header>
+  {% include 'navbar.html' %}
+  <div class="header-container">
+    <video autoplay muted playinline controlslist="nodownload noplaybackrate nofullscreen"
+      disablepictureinpicture preload="auto" id="header-video">
+      <source src="{% static 'images/Clovolt (online-video-cutter.com).mp4' %}" type="video/mp4">
+    </video>
+
+    <button class="shop-button">
+      <a href="{% url 'shop' %}" class="shop-now-btn">Shop Now</a>
+    </button>
+  </div>
+</header>
+
+
+<div class="paragraph text-center">
+  <div class="paragraph-label">Designed with Passion</div>
+  <div class="paragraph-title">Unleash your personal style with our clothes and stay ahead of the trends</div>
+</div>
+
+<hr class="breaker">
+
+<div class="shopping mb-4">
+
+<section class="section">
+  <div class="section-label">New Products</div>
+  <div class="section-title">INNOVATION NOW</div>
+
+    <!--Home Shop-->
+   <div class="products">
+    {% for product in home_products %}
+      <div class="product">
+
+        {% if product.imazh_HomeShop %}
+          <img src="{{ product.imazh_HomeShop.url }}" alt="{{ product.name_product }}">
+        {% endif %}
+
+        <h3>{{ product.name_product }}</h3>
+        <div class="price">
+           {% if product.old_price %}
+    <span class="old">${{ product.old_price }}</span>
+         {% endif %}
+          ${{ product.price_product }}
+      </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+  
+
+
+  <div class="view-all-btn mt-5">
+    <a href="{% url 'shop'%}" class="btn">VIEW ALL</a>
+</div>
+
+<hr class="breaker">
+</section>
+</div>
+<section class="section">
+  <div class="editorial">
+    <div>
+      <div class="section-label">New Impressions</div>
+      <h2>WOMEN STYLE HAS NEVER BEEN SO CHIC</h2>
+      <p>
+        Modern fashion embraces clean lines, neutral tones and timeless silhouettes.
+        Clovolt celebrates individuality through thoughtful design and effortless elegance.
+      </p>
+      <a href="{% url 'blog' %}" class="btn">VIEW ALL WOMEN</a>
+    </div>
+    <img src="{% static 'images/pexels-tara-winstead-7666144.jpg' %}" />
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container-fluid insta-wrapper">
+    <div class="insta-title text-center mb-4 text-divider">#clovoltstyle</div>
+
+
+    <div class="row insta-grid justify-content-center">
+              
+      {% for style in clovolt_styles %}
+                <div class="col-6 col-md-4 col-lg-2 p-0">
+                    <div class="image-container">
+
+                        <img src="{{ style.imazh_clovoltStyle.url }}" alt="ClovotStyle Image">
+                    </div>
+                </div>
+            {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<hr class="breaker">
+{% include 'footer.html' %}
+
+
+
+
+
+</body>
+{% endblock %}

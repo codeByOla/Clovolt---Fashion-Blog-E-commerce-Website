@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+<header>
+ {% include 'navbar.html' %}
+</header>
+
+<section class="section text-center mt-5">
+  <h1 class="section-title">BLOG</h1>
+  <p class="section-label">Stay Updated with Our Latest Fashion Insights</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+
+      {% for b in blog %}
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <!-- Make the entire article clickable -->
+        <a href="{% url 'individual_blog' b.id %}" class="text-decoration-none text-dark">
+          <article class="blog-item">
+            <div class="blog-image">
+              <img src="{{ b.image_blog.url }}" alt="{{ b.name_blog }}">
+            </div>
+            <h3 class="blog-title mt-3">{{ b.name_blog }}</h3>
+            <p class="blog-excerpt">
+              {{ b.description_blog|truncatechars:150 }}
+            </p>
+            <div class="blog-meta">
+              <span class="blog-arrow">-></span>
+              <span class="blog-date">{{ b.date_blog }}</span>
+            </div>
+          </article>
+        </a>
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="lead">No blog posts available yet.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER  -->
+{% include 'footer.html' %}
+
+</body>
+{% endblock %}

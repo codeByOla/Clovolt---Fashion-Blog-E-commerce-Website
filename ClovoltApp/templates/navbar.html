@@ -1,0 +1,90 @@
+ {% load static %}
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid nav px-4">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+        <img src="{% static 'images/Clovolt-removebg-preview.png' %}" alt="Clovolt Logo" height="28">
+        <span>CLOVOLT</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#clovoltNav"
+        aria-controls="clovoltNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center" id="clovoltNav">
+        <ul class="navbar-nav gap-lg-4">
+          <li class="nav-item">
+            <a class="nav-link active " aria-current="page" href="{% url 'home' %}">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-href" href="{% url 'about' %}">ABOUT</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-href" href="{% url 'shop' %}">SHOP</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-href" href="{% url 'blog' %}">BLOG</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-href" href="{% url 'contact' %}">CONTACT</a>
+          </li>
+        </ul>
+      
+      <div class="icons ms-lg-4">
+      <form class="search-form" method="get" action="{% url 'search' %}">
+  <input
+    type="text"
+    name="q"
+    class="search-input"
+    placeholder="Search..."
+  >
+
+  <button type="button" class="icon-btn search-toggle">
+    <img src="{% static 'images/search_icon.png' %}" alt="Search">
+  </button>
+
+  <button type="submit" class="icon-btn search-submit">
+  </button>
+</form>
+
+    <a href="{% url 'cart' %}" class="icon-btn">
+    <img src="{% static 'images/bag_icon.png' %}" alt="Bag">
+  </a>
+   {% if user.is_authenticated %}
+  <div class="d-flex align-items-center gap-3">
+
+    <a href="{% url 'profile' %}" class="icon-btn">
+      <img src="{% static 'images/profile_icon.png' %}" alt="Profile">
+    </a>
+     <button class="signup-btn">
+    <a href="{% url 'logout' %}">Log Out</a>
+  </button>
+  </div>
+{% else %}
+  <button class="signup-btn">
+    <a href="{% url 'signup' %}">Sign Up</a>
+  </button>
+{% endif %}
+
+
+ 
+      </div>
+    </div>
+    </div>
+  </nav>
+
+  <script>
+  const searchForm = document.querySelector(".search-form");
+  const toggleBtn = document.querySelector(".search-toggle");
+
+  toggleBtn.addEventListener("click", () => {
+    searchForm.classList.toggle("active");
+  });
+</script>

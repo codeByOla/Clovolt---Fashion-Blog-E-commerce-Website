@@ -1,0 +1,81 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+
+
+<header>
+{% include 'navbar.html' %}
+</header>
+
+<form class="place-order container my-5" method="post" action="#">
+  {% csrf_token %}
+  <div class="place-order-left">
+
+    <p class="title">Delivery Information</p>
+
+    <div class="multi-fields">
+      <input type="text" name="first_name" placeholder="First Name" required>
+      <input type="text" name="last_name" placeholder="Last Name" required>
+    </div>
+
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="text" name="street" placeholder="Street" required>
+
+    <div class="multi-fields">
+      <input type="text" name="city" placeholder="City" required>
+      <input type="text" name="state" placeholder="State" required>
+    </div>
+
+    <div class="multi-fields">
+      <input type="text" name="zipcode" placeholder="Zip Code" required>
+      <input type="text" name="country" placeholder="Country" required>
+    </div>
+
+    <input type="text" name="phone" placeholder="Phone" required>
+
+  </div>
+
+
+  <div class="place-order-right">
+
+    <div class="cart-total">
+      <h2>Cart Totals</h2>
+
+      <div class="cart-total-details">
+      <p>Delivery Fee</p>
+      <p>${{ delivery }}</p>
+      </div>
+
+      {% if discount %}
+      <hr>
+      <div class="cart-total-details">
+      <p>Discount</p>
+       <p>- ${{ discount }}</p>
+      </div>
+      {% endif %}
+
+      <hr>
+
+      <div class="cart-total-details total">
+      <b>Total</b>
+      <b>${{ total }}</b>
+      </div>
+
+
+      <button type="submit" class="payment-btn">
+        PROCEED TO PAYMENT
+      </button>
+
+    </div>
+
+  </div>
+
+</form>
+
+
+<!--Footer-->
+{% include 'footer.html' %}
+</body>
+{% endblock %}

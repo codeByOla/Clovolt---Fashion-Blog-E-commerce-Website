@@ -1,0 +1,120 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+<header>
+ {% include 'navbar.html' %}
+</header>
+
+<section class="section shop-section">
+  <div class="shop2-section d-flex justify-content-between align-items-center mb-2">
+    <div>
+      <div class="section-label shop-label">Home / Shop</div>
+      <div class="section-title">SHOP</div>
+    </div>
+
+    <form method="get" id="sortForm" style="display:inline-block;">
+      <select name="sort" class="form-select m-1" style="width:170px;font-size:12px" onchange="document.getElementById('sortForm').submit()">
+        <option value="" {% if sort_option == "" %}selected{% endif %}>Default sorting</option>
+        <option value="price_asc" {% if sort_option == "price_asc" %}selected{% endif %}>Price: low to high</option>
+        <option value="price_desc" {% if sort_option == "price_desc" %}selected{% endif %}>Price: high to low</option>
+      </select>
+    </form>
+
+  </div>
+</section>
+
+<section class="section card-section">
+  <div class="row g-4">
+
+    {% for p in products %}
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card product-card border-0">
+
+        <a href="{% url 'product' p.id %}" class="product-link">
+          <div class="product-image">
+            <img src="{{ p.image.url }}" alt="{{ p.name_product }}">
+          </div>
+
+          <div class="product-info">
+            <h6 class="card-title">{{ p.name_product }}</h6>
+            <p class="text-muted mb-2">${{ p.price_product }}</p>
+          </div>
+        </a>
+
+        <div class="card-body px-0">
+
+          <div class="quantity-control" data-product="{{ p.id }}">
+            <button type="button" class="qty-btn minus">-</button>
+            <input type="text" value="1" class="qty-input" readonly>
+            <button type="button" class="qty-btn plus">+</button>
+          </div>
+
+          <form class="add-to-cart-form" data-url="{% url 'add_to_cart' p.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" class="qty-field" value="1">
+            <button type="submit" class="btn add-to-cart px-1">ADD TO CART</button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+<hr class="breaker">
+
+<!-- FOOTER -->
+{% include 'footer.html' %}
+
+<script>
+document.querySelectorAll(".product-card").forEach(card => {
+  const minus = card.querySelector(".minus");
+  const plus = card.querySelector(".plus");
+  const input = card.querySelector(".qty-input");
+  const hidden = card.querySelector(".qty-field");
+
+  minus.addEventListener("click", () => {
+    let value = parseInt(input.value);
+    if (value > 1) value--;
+    input.value = value;
+    hidden.value = value;
+  });
+
+  plus.addEventListener("click", () => {
+    let value = parseInt(input.value);
+    value++;
+    input.value = value;
+    hidden.value = value;
+  });
+});
+</script>
+
+<script>
+document.querySelectorAll(".add-to-cart-form").forEach(form => {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();   
+
+    const url = form.dataset.url;
+    const qty = form.querySelector(".qty-field").value;
+    const csrf = form.querySelector("[name=csrfmiddlewaretoken]").value;
+
+    await fetch(url, {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": csrf,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `quantity=${qty}`
+    });
+
+  });
+});
+</script>
+
+</body>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+<body>
+<header>
+ {% include 'navbar.html' %}
+</header>
+
+<nav aria-label="breadcrumb" class="container mt-4">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'blog' %}">Blog</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ blog.name_blog }}</li>
+  </ol>
+</nav>
+
+<main class="container my-5">
+  <div class="row">
+    
+    <div class="col-lg-8">
+      <article class="blog-detail">
+        
+        <header class="mb-4">
+          <h1 class="display-4 fw-bold mb-3">{{ blog.name_blog }}</h1>
+          
+          <div class="d-flex align-items-center gap-4 text-muted mb-4">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-person me-2"></i>
+              <span>{{ blog.author }}</span>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="bi bi-calendar me-2"></i>
+              <span>{{ blog.date_blog }}</span>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="bi bi-clock me-2"></i>
+              <span>{{ blog.read_time }} min read</span>
+            </div>
+          </div>
+        </header>
+
+        
+        <div class="blog-featured-image mb-5">
+          <img src="{{ blog.image_blog.url }}" 
+               alt="{{ blog.name_blog }}" 
+               class="img-fluid rounded shadow">
+        </div>
+
+       
+        <div class="lead mb-4 p-3 bg-light rounded">
+          {{ blog.description_blog }}
+        </div>
+
+       
+        <div class="blog-content mb-5">
+          {{ blog.content|linebreaks }}
+        </div>
+
+       
+        <div class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top">
+          <a href="{% url 'blog' %}" class="btn btn-outline-dark my-5">
+            <i class="bi bi-arrow-left me-2 "></i>Back to All Blogs
+          </a>
+        </div>
+      </article>
+    </div>
+
+
+    <div class="col-lg-4">
+      <aside class="sidebar">
+        
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">About the Author</h5>
+            <p class="card-text">
+              {{ blog.author }} is a fashion expert with years of experience 
+              in the industry, sharing insights and trends to help you stay stylish.
+            </p>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Recent Posts</h5>
+            <div class="list-group list-group-flush">
+              {% for recent in recent_blogs %}
+              <a href="{% url 'individual_blog' recent.id %}" 
+                 class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                  <h6 class="mb-1">{{ recent.name_blog|truncatechars:40 }}</h6>
+                </div>
+                <small class="text-muted">{{ recent.date_blog }}</small>
+              </a>
+              {% empty %}
+              <p class="text-muted">No recent posts</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Categories</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge bg-secondary">Fashion Trends</span>
+              <span class="badge bg-secondary">Style Tips</span>
+              <span class="badge bg-secondary">Seasonal</span>
+              <span class="badge bg-secondary">Accessories</span>
+              <span class="badge bg-secondary">Sustainable Fashion</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<section class="container my-5">
+  <h3 class="mb-4">You Might Also Like</h3>
+  <div class="row g-4">
+    {% for related in recent_blogs|slice:":3" %}
+    <div class="col-md-4">
+      <div class="card h-100">
+        <img src="{{ related.image_blog.url }}" 
+             class="card-img-top" 
+             alt="{{ related.name_blog }}"
+             style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">{{ related.name_blog|truncatechars:50 }}</h5>
+          <p class="card-text">{{ related.description_blog|truncatechars:100 }}</p>
+          <a href="{% url 'individual_blog' related.id %}" class="btn  p-2">
+            Read More <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- FOOTER -->
+{% include 'footer.html' %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+</body>
+{% endblock %}

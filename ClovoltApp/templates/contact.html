@@ -1,0 +1,105 @@
+{% extends "index.html" %}
+{% load static %}
+{% block content %}
+
+
+<header>
+{% include 'navbar.html' %}
+</header>
+
+<section class="section text-center contact-hero">
+  <div class="section-label">Get in Touch</div>
+  <h1 class="section-title contact-title">
+    CONTACT CLOVOLT
+  </h1>
+  <p class="contact-intro">
+    We'd love to hear from you. Whether you have a question about our
+    collections, collaborations, or orders - our team is here to help.
+  </p>
+</section>
+
+
+<section class="contact-image">
+  <img src="{% static 'images/top-view-girl-with-dreadlocks-lying-floor.jpg' %}" alt="Clovolt Studio">
+</section>
+
+<section class="section">
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <div class="section-label fw-bold fs-2">Contact Information</div>
+
+      <p class="contact-text">
+        Thank you for your interest in getting in touch with Clovolt. We truly value every piece of feedback we receive, as it helps us continue to grow and refine our vision. Whether you have a question or simply want to learn more about our brand, we’re always happy to hear from you.
+        Please feel free to reach out using the contact details below, or send us a message directly through the form. We’ll get back to you as soon as possible and look forward to connecting with you.
+      </p>
+
+      <ul class="contact-details">
+        <li><strong>Address</strong><br>Tirana, Albania</li>
+        <li><strong>Email</strong><br>info@clovolt.com</li>
+        <li><strong>Phone</strong><br>+355 123 456 789</li>
+      </ul>
+    </div>
+
+    <div class="contact-form-wrapper">  
+      <!-- Added id="contact-form" -->  
+       <form class="contact-form" id="contact-form" action="{% url 'contact' %}" method="post">    
+        {% csrf_token %}    
+        <div class="form-group">      
+          <label>Name</label>      
+          <input type="text" required name="contact_name">    
+        </div>    <div class="form-group">      
+          <label>Email</label>      
+          <input type="email" required name="contact_email">    
+        </div>    <div class="form-group">      
+          <label>Message</label>      
+          <textarea rows="5" required name="contact_message"></textarea>    
+        </div>    
+        <button type="submit" class="btn">SEND MESSAGE</button>  
+      </form>   
+        <div id="form-response" style="margin-top: 10px;"></div>
+      </div>
+</section>
+
+
+
+<!--Footer-->
+{% include 'footer.html'  %}
+
+<script>
+    const contactForm = document.getElementById('contact-form');
+    const responseDiv = document.getElementById('form-response');
+
+    contactForm.addEventListener('submit', function(e) {
+
+        e.preventDefault();
+
+        // 2. Prepare the form data
+        const formData = new FormData(this);
+
+        fetch(this.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+
+                responseDiv.innerHTML = `<p style="color: green;">${data.message}</p>`;
+                contactForm.reset();
+            } else {
+                // Show error message
+                responseDiv.innerHTML = `<p style="color: red;">${data.message}</p>`;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            responseDiv.innerHTML = `<p style="color: red;">Something went wrong. Please try again.</p>`;
+        });
+    });
+</script>
+</body>
+{% endblock %}

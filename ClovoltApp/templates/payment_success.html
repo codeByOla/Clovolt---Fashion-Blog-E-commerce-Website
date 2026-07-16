@@ -1,0 +1,36 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section text-center" style="padding: 80px 20px;">
+    
+    <div style="max-width: 600px; margin: auto;">
+        <h1 style="font-size: 36px; color: #28a745;">
+             Payment Successful
+        </h1>
+
+        <p style="font-size: 18px; margin-top: 20px;">
+            Thank you for your purchase! Your payment has been completed successfully.
+        </p>
+
+        <hr style="margin: 30px 0;">
+
+        <p>
+            <strong>Order ID:</strong> {{ order.id }} <br>
+            <strong>Total Paid:</strong> €{{ order.total }}
+        </p>
+
+        <p style="margin-top: 20px;">
+            A confirmation email will be sent to:
+            <strong>{{ order.email }}</strong>
+        </p>
+
+        <div style="margin-top: 40px;">
+            <a href="{% url 'shop' %}" class="btn btn-primary">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
